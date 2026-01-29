@@ -1,0 +1,16 @@
+<button onclick="testEt()">Veri Gönder</button>
+
+<script>
+async function testEt() {
+  const res = await fetch('/api/kaydet', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      dosyaAdi: "deneme-1",
+      icerik: { mesaj: "Selam, bu ilk verim!", tarih: new Date() }
+    })
+  });
+  const data = await res.json();
+  alert(JSON.stringify(data));
+}
+</script>
